@@ -1,0 +1,277 @@
+:root {
+  color: #eef2ff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #0a182f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 880px;
+  min-height: 430px;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(60, 124, 190, 0.28), transparent 38%),
+    linear-gradient(135deg, #07182e 0%, #102746 48%, #17223b 100%);
+}
+
+.titlebar {
+  align-items: center;
+  background: rgba(7, 18, 35, 0.9);
+  display: flex;
+  height: 34px;
+  justify-content: space-between;
+  padding-left: 14px;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.titlebar-title {
+  color: #dbeafe;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.titlebar-actions {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-actions button {
+  background: transparent;
+  border: 0;
+  color: #dbeafe;
+  height: 100%;
+  width: 46px;
+}
+
+.titlebar-actions button:hover {
+  background: rgba(96, 165, 250, 0.2);
+}
+
+.titlebar-actions button:last-child:hover {
+  background: #dc2626;
+}
+
+.content {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+}
+
+.repo-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: max-content minmax(0, 1fr) 42px;
+}
+
+.repo-path {
+  align-items: center;
+  background: rgba(35, 53, 87, 0.9);
+  border-radius: 8px;
+  color: #ef4444;
+  display: flex;
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  padding: 0 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repo-path.valid {
+  color: #86efac;
+}
+
+.button-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.button-row {
+  display: grid;
+  gap: 10px;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+.button {
+  align-items: center;
+  background: rgba(50, 76, 118, 0.95);
+  border: 0;
+  border-radius: 8px;
+  color: #f8fafc;
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 700;
+  height: 54px;
+  justify-content: center;
+  padding: 0 16px;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background: rgba(74, 111, 168, 0.95);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  background: rgba(38, 50, 72, 0.8);
+  color: #7f8da3;
+  cursor: not-allowed;
+}
+
+.button.compact {
+  height: 42px;
+}
+
+.button.icon-button {
+  font-size: 0;
+  height: 42px;
+  padding: 0;
+  position: relative;
+  width: 42px;
+}
+
+.button.icon-button::before {
+  content: "";
+  background: #e0f2fe;
+  border-radius: 2px 2px 3px 3px;
+  height: 16px;
+  width: 22px;
+}
+
+.button.icon-button::after {
+  content: "";
+  background: #bae6fd;
+  border-radius: 2px 2px 0 0;
+  height: 7px;
+  left: 12px;
+  position: absolute;
+  top: 10px;
+  width: 13px;
+}
+
+.button.update-available {
+  background: #ffc107;
+  color: #111827;
+}
+
+.button.update-available:hover {
+  background: #ffd34d;
+}
+
+.dialog-backdrop {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 20;
+}
+
+.dialog {
+  background: #102746;
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  max-height: 82vh;
+  max-width: 760px;
+  min-width: 420px;
+  overflow: hidden;
+}
+
+.dialog header {
+  align-items: center;
+  background: rgba(7, 18, 35, 0.8);
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.dialog h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.dialog header button {
+  background: transparent;
+  border: 0;
+  color: #dbeafe;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.dialog-content {
+  display: grid;
+  gap: 12px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 16px;
+}
+
+.message-text {
+  font-family: inherit;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.help-list,
+.rollback-list {
+  display: grid;
+  gap: 10px;
+}
+
+.help-item {
+  display: grid;
+  gap: 4px;
+}
+
+.help-item span {
+  color: #bfdbfe;
+}
+
+.progress-panel {
+  background: rgba(7, 18, 35, 0.94);
+  border-radius: 12px;
+  bottom: 18px;
+  display: grid;
+  gap: 10px;
+  left: 18px;
+  padding: 14px;
+  position: fixed;
+  right: 18px;
+  z-index: 10;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+progress {
+  accent-color: #60a5fa;
+  width: 100%;
+}
+
+.progress-log {
+  color: #bfdbfe;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  max-height: 120px;
+  overflow: auto;
+}

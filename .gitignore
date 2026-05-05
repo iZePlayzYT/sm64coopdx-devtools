@@ -1,0 +1,10 @@
+target/
+out/
+dist/
+release/
+node_modules/
+sources.txt
+*.class
+*.log
+/.idea/
+*.iml
