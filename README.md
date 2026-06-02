@@ -3,7 +3,7 @@
 sm64coopdx DevTools is a small Windows desktop utility by iZePlayz for simplifying common sm64coopdx development tasks.
 Instead of typing the same CMD and MSYS2 commands manually, the tool provides one-click buttons for opening tools, building the game, managing rollback backups, and controlling the game process during testing.
 
-Current version: `1.2.0`
+Current version: `1.2.1`
 
 ## Features
 
@@ -95,7 +95,7 @@ Packaged builds are written to `release/`.
 The portable executable is named like this:
 
 ```text
-release/sm64coopdx-devtools-v1.2.0-portable.exe
+release/sm64coopdx-devtools-v1.2.1-portable.exe
 ```
 
 To create both installer and portable builds:
@@ -132,7 +132,7 @@ If PowerShell blocks `npm` with an execution policy error, use `npm.cmd` or the 
 
 ## Notes
 
-- The window title is `sm64coopdx DevTools v1.2.0 by iZePlayz`.
+- The window title is `sm64coopdx DevTools v1.2.1 by iZePlayz`.
 - Settings are stored in `%APPDATA%\sm64coopdxDevTools\config.txt`.
 - Rollback folders are created inside the selected repository and start with `[ROLLBACK][...]`.
 - Updates are checked through the latest release of `https://github.com/iZePlayzYT/sm64coopdx-devtools`.

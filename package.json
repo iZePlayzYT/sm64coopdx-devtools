@@ -1,6 +1,6 @@
 {
   "name": "sm64coopdx-devtools",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "sm64coopdx DevTools is a small Windows desktop utility by iZePlayz for simplifying common sm64coopdx development tasks. Instead of typing the same CMD and MSYS2 commands manually, the tool provides one-click buttons for opening tools, building the game, managing rollback backups, and controlling the game process during testing.",
   "main": "dist/main/main.js",
   "scripts": {
@@ -45,10 +45,11 @@
     "directories": {
       "output": "release"
     },
-    "icon": "resources/appicon.png",
+    "icon": "resources/appicon.ico",
     "files": [
       "dist/**/*",
       "package.json",
+      "resources/appicon.ico",
       "resources/appicon.png"
     ],
     "win": {

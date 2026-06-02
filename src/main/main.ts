@@ -24,7 +24,7 @@ const GAME_EXE = 'build/us_pc/sm64coopdx.exe';
 const SETTINGS_DIR = path.join(app.getPath('appData'), 'sm64coopdxDevTools');
 const SETTINGS_FILE = path.join(SETTINGS_DIR, 'config.txt');
 const GAME_DATA_DIR = path.join(app.getPath('appData'), 'sm64coopdx');
-const APP_ICON = path.join(__dirname, '../../resources/appicon.png');
+const APP_ICON = path.join(__dirname, '../../resources/appicon.ico');
 
 let mainWindow: BrowserWindow | null = null;
 let currentRepo: string | null = null;
@@ -197,9 +197,10 @@ async function openPath(targetPath: string): Promise<CommandResult> {
 function runDetached(command: string, cwd?: string): CommandResult {
   spawn('cmd.exe', ['/c', command], {
     cwd,
-    detached: true,
+    detached: false,
     stdio: 'ignore',
-    windowsHide: false
+    windowsHide: true,
+    windowsVerbatimArguments: true
   }).unref();
   return { ok: true };
 }
@@ -211,7 +212,7 @@ function toUnixPath(inputPath: string): string {
 function runMsys2Shell(): CommandResult {
   const repo = requireRepo();
   const unixRepo = toUnixPath(repo);
-  return runDetached(`start "" "${MSYS2_SHELL}" -mingw64 -c "echo '[sm64coopdx DevTools] Action: Open MSYS2 shell'; echo '[sm64coopdx DevTools] Command: cd '${unixRepo}' && exec bash'; cd '${unixRepo}' && exec bash"`);
+  return runDetached(`start /b ${MSYS2_SHELL} -mingw64 -c "cd '${unixRepo}' && exec bash"`);
 }
 
 function runCompile(makeCommand: string, restart: boolean): CommandResult {
@@ -223,11 +224,11 @@ function runCompile(makeCommand: string, restart: boolean): CommandResult {
     : `echo '[sm64coopdx DevTools] Action: ${action}'; echo '[sm64coopdx DevTools] Command: cd '${unixRepo}' && ${makeCommand}'; cd '${unixRepo}' && ${makeCommand} && read -p 'Press [Enter] to close...'`;
 
   if (restart) {
-    runDetached(`taskkill /F /IM sm64coopdx.exe && echo Process sm64coopdx.exe terminated || echo Process sm64coopdx.exe not found && taskkill /F /IM mintty.exe && echo Process mintty.exe terminated || echo Process mintty.exe not found && "${MSYS2_SHELL}" -mingw64 -where "${unixRepo}" -c "${shellCommand}"`, repo);
+    runDetached(`taskkill /F /IM sm64coopdx.exe && echo Process sm64coopdx.exe terminated || echo Process sm64coopdx.exe not found && taskkill /F /IM mintty.exe && echo Process mintty.exe terminated || echo Process mintty.exe not found && ${MSYS2_SHELL} -mingw64 -where "${unixRepo}" -c "${shellCommand}"`, repo);
     return { ok: true };
   }
 
-  return runDetached(`start "" "${MSYS2_SHELL}" -mingw64 -c "${shellCommand}"`, repo);
+  return runDetached(`start /b ${MSYS2_SHELL} -mingw64 -c "${shellCommand}"`, repo);
 }
 
 async function deleteBuildFolder(): Promise<CommandResult> {
